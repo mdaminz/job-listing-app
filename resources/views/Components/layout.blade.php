@@ -10,16 +10,7 @@
 
 <body class="h-full">
 
-    <!-- Include this script tag or install `@tailwindplus/elements` via npm: -->
-    <!-- <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script> -->
-    <!--
-  This example requires updating your template:
 
-  ```
-  <html class="h-full bg-gray-900">
-  <body class="h-full">
-  ```
--->
     <div class="min-h-full">
         <nav class="bg-gray-800/50">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -88,7 +79,8 @@
                     <div class="flex items-center px-5">
                         <div class="shrink-0">
                             <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
-                                alt="" class="size-10 rounded-full outline -outline-offset-1 outline-white/10" />
+                                alt=""
+                                class="size-10 rounded-full outline -outline-offset-1 outline-white/10" />
                         </div>
                         <div class="ml-3">
                             <div class="text-base/5 font-medium text-white">Tom Cook</div>
@@ -101,13 +93,14 @@
 
         <header
             class="relative bg-gray-800 after:pointer-events-none after:absolute after:inset-x-0 after:inset-y-0 after:border-y after:border-white/10">
-            <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-                <h1 class="text-3xl font-bold tracking-tight text-white">{{$heading}}</h1>
+            <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 sm:flex sm:justify-between sm:items-center">
+                <h1 class="text-3xl font-bold tracking-tight text-white">{{ $heading }}</h1>
+                <x-button href="jobs/create">Create Job</x-button>
             </div>
         </header>
         <main>
             <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-                {{$slot}}
+                {{ $slot }}
             </div>
         </main>
     </div>
