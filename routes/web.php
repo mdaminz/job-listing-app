@@ -15,15 +15,25 @@ use App\Http\Controllers\JobController;
 Route::view('/', 'home');
 Route::view('contact', 'contact');
 
-Route::controller(JobController::class)->group(function () {
-    Route::get('/jobs', 'index');
-    Route::get('jobs/create', 'create');
-    Route::get('/job/{job}', 'show');
-    Route::post('jobs', 'store');
-    Route::get('/jobs/{job}/edit', 'edit');
-    Route::patch('/jobs/{job}', 'update');
-    Route::delete('/job/{job}', 'destroy');
-});
+Route::get('/jobs', [JobController::class, 'index']);
+Route::get('jobs/create', [JobController::class, 'create']);
+Route::get('/job/{job}', [JobController::class, 'show']);
+
+Route::post('jobs', [JobController::class, 'store'])
+    ->middleware('auth');
+
+Route::get('/jobs/{job}/edit', [JobController::class, 'edit'])
+    ->middleware('auth')
+    ->can('edit-job', 'job');;
+
+Route::patch('/jobs/{job}', [JobController::class, 'update'])
+    ->middleware('auth')
+    ->can('edit-job', 'job');
+
+Route::delete('/job/{job}', [JobController::class, 'destroy'])
+    ->middleware('auth')
+    ->can('edit', 'job');
+
 
 Route::get('/register', [RegisteredUserController::class, 'create']);
 Route::post('/register', [RegisteredUserController::class, 'store']);
@@ -37,3 +47,14 @@ Route::post('/logout', [SessionController::class, 'destroy']);
 //     'only' => 'index',
 //     'except' => 'store'
 // ]);
+
+
+// Route::controller(JobController::class)->group(function () {
+//     Route::get('/jobs', [JobController::class, 'index']);
+//     Route::get('jobs/create', [JobController::class, 'create']);
+//     Route::get('/job/{job}', [JobController::class,'show']);
+//     Route::post('jobs', [JobController::class,'store']);
+//     Route::get('/jobs/{job}/edit', JobController::class,['edit']);
+//     Route::patch('/jobs/{job}', [JobController::class,'update']);
+//     Route::delete('/job/{job}', [JobController::class,'destroy']);
+// });

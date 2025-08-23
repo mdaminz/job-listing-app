@@ -16,4 +16,9 @@ class Employer extends Model
     {
         return $this->hasMany(Job::class);
     }
+
+    public function User()
+    {
+        return $this->belongsTo(User::class);
+    }
 }
