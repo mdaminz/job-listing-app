@@ -2,99 +2,27 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Models\job;
+use App\Http\Controllers\JobController;
 
 
-Route::get('/', function () {
-    return view('home');
+// Route::get('/', function () {
+//     return view('home');
+// });
+
+Route::view('/', 'home');
+Route::view('contact', 'contact');
+
+Route::controller(JobController::class)->group(function () {
+    Route::get('/jobs', 'index');
+    Route::get('jobs/create', 'create');
+    Route::get('/job/{job}', 'show');
+    Route::post('jobs', 'store');
+    Route::get('/jobs/{job}/edit', 'edit');
+    Route::patch('/jobs/{job}', 'update');
+    Route::delete('/job/{job}', 'destroy');
 });
 
-//index
-Route::get('/jobs', function () {
-    $jobs = Job::with('employer')->latest()->simplePaginate(3);
-
-    return view('jobs.index', [
-        'jobs' => $jobs,
-    ]);
-});
-
-//create
-Route::get('jobs/create', function () {
-    return view('jobs.create');
-});
-
-//show
-Route::get('/job/{id}', function ($id) {
-
-    $job = job::find($id);
-
-
-    return view('jobs.show', [
-        'job' => $job,
-    ]);
-});
-
-//add
-Route::post('jobs', function () {
-    request()->validate([
-        'title' => ['required', 'min:3'],
-        'salary' => ['required']
-    ]);
-
-    Job::create([
-        'title' => request('title'),
-        'salary' => request('salary'),
-        'employer_id' => 1,
-    ]);
-
-    return redirect('/jobs');
-});
-
-//edit
-Route::get('/job/{id}/edit', function ($id) {
-
-    $job = job::find($id);
-
-
-    return view('jobs.edit', [
-        'job' => $job,
-    ]);
-});
-
-//update
-Route::patch('/jobs/{id}', function ($id) {
-    //validate
-    request()->validate([
-        'title' => ['required', 'min:3'],
-        'salary' => ['required']
-    ]);
-
-    //authorize
-
-    //and presist
-    $job = Job::findOrFail($id);
-
-    // $job->title = request('title');
-    // $job->salary = request('salary');
-    // $job->save();
-
-    $job->update([
-        'title' => request('title'),
-        'salary' => request('salary'),
-    ]);
-
-    //redirect
-    return redirect('job/' . $job->id);
-});
-
-//destroy
-Route::delete('/job/{id}', function ($id) {
-    $job = Job::findOrFail($id);
-
-    $job->delete();
-
-    return redirect('/jobs');
-});
-
-Route::get('/contact', function () {
-    return view('contact');
-});
+// Route::resource('job', JobController::class, [
+//     'only' => 'index',
+//     'except' => 'store'
+// ]);
