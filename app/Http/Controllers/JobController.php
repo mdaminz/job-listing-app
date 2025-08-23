@@ -33,7 +33,7 @@ class JobController extends Controller
     public function store(Request $request)
     {
         request()->validate([
-            'title' => ['required', 'min:3'],
+            'title' => ['required', 'max:1'],
             'salary' => ['required']
         ]);
 
